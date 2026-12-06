@@ -203,8 +203,18 @@
     .game-mode .customizer{background:#ffffff12;border-color:#ffffff24;margin-bottom:16px}
     .game-mode:not(.playing-mode) .customizer{background:#faf8fe;border-color:#eee8f6}
     .customizer-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-    .avatar-preview-box{width:96px;height:112px;border-radius:14px;background:linear-gradient(#463075 0 74%,#372454 74%);position:relative;flex:none;overflow:hidden;border:2px solid #9572c3;image-rendering:pixelated}
-    .avatar-preview-box .pixel-fighter{left:14px;top:24px;transform:scale(.85)}
+    .avatar-preview-box{width:120px;height:128px;border-radius:14px;background:linear-gradient(#463075 0 74%,#372454 74%);position:relative;flex:none;overflow:hidden;border:2px solid #9572c3;image-rendering:pixelated}
+    .avatar-preview-box .lpc-preview{position:absolute;left:4px;bottom:8px;width:112px;height:112px;image-rendering:pixelated}
+    .lpc-canvas{display:none;position:absolute;left:-28px;top:-14px;width:128px;height:128px;image-rendering:pixelated;pointer-events:none}
+    .pixel-fighter.lpc-on .lpc-canvas{display:block}
+    .pixel-fighter.lpc-on .pixel-body{display:none}
+    .lpc-controls .lpc-row{margin-bottom:6px}
+    .lpc-controls .lpc-row>small{display:block;font-weight:800}
+    .lpc-controls .swatch-group{margin:3px 0 4px;gap:6px}
+    .lpc-controls .swatch{width:24px;height:24px}
+    .lpc-credit{display:block;margin-top:10px;font-size:11px;line-height:1.5;opacity:.75}
+    .lpc-credit a{color:inherit}
+    .podium-avatar .lpc-podium-canvas{position:absolute;left:-8px;top:-6px;width:64px;height:64px;image-rendering:pixelated}
     .customizer-controls{flex:1;min-width:210px}
     .swatch-group{display:flex;gap:7px;flex-wrap:wrap;margin:6px 0 10px}
     .swatch{width:28px;height:28px;border-radius:50%;border:2px solid #00000033;padding:0;position:relative}
@@ -366,25 +376,14 @@
        <label class="field-label" for="name-input">내 이름 (비속어 필터 적용)</label>
        <input id="name-input" class="field canva-input" maxlength="20" autocomplete="off" placeholder="이름 입력" required>
 
-       <!-- Character Appearance Customization -->
+       <!-- Character Appearance Customization (Universal LPC Spritesheet) -->
        <div class="customizer" aria-label="캐릭터 외형 꾸미기">
         <span class="field-label" style="margin-top:0">캐릭터 외형 꾸미기</span>
         <div class="customizer-row">
          <div class="avatar-preview-box" aria-hidden="true">
-          <span id="entry-avatar-preview" class="pixel-fighter" data-hat="band">
-           <span class="pixel-body"><span class="pixel-head"></span><span class="pixel-eye"></span><span class="pixel-arm upper"></span><span class="pixel-arm lower"></span><span class="pixel-leg front"></span><span class="pixel-leg back"></span></span>
-          </span>
+          <canvas id="entry-avatar-preview" class="lpc-preview" width="64" height="64"></canvas>
          </div>
-         <div class="customizer-controls">
-          <small style="font-weight:800;display:block">운동복 색상</small>
-          <div id="entry-suit-swatches" class="swatch-group"></div>
-          <small style="font-weight:800;display:block">피부 톤</small>
-          <div id="entry-skin-swatches" class="swatch-group"></div>
-          <small style="font-weight:800;display:block">눈동자 색상</small>
-          <div id="entry-eye-swatches" class="swatch-group"></div>
-          <small style="font-weight:800;display:block">머리 장식</small>
-          <div id="entry-hat-buttons" class="swatch-group" style="margin-bottom:0"></div>
-         </div>
+         <div id="entry-lpc-controls" class="customizer-controls lpc-controls"></div>
         </div>
        </div>
 
@@ -441,7 +440,7 @@
        </div>
       </div>
       <div id="demo-tug" class="tug-stage canva-panel" role="img" aria-label="중앙 깃발이 달린 밧줄" style="margin-top:18px">
-       <span id="demo-moving" class="tug-moving" aria-hidden="true"><span class="tug-track"></span><span class="tug-flag"></span></span><span class="pixel-fighter left" aria-hidden="true"><span class="pixel-spark">✦</span><span class="pixel-sweat">▪</span><span class="pixel-body"><span class="pixel-head"></span><span class="pixel-eye"></span><span class="pixel-arm upper"></span><span class="pixel-arm lower"></span><span class="pixel-leg front"></span><span class="pixel-leg back"></span></span></span><span class="pixel-fighter right" aria-hidden="true"><span class="pixel-spark">✦</span><span class="pixel-sweat">▪</span><span class="pixel-body"><span class="pixel-head"></span><span class="pixel-eye"></span><span class="pixel-arm upper"></span><span class="pixel-arm lower"></span><span class="pixel-leg front"></span><span class="pixel-leg back"></span></span></span><span class="fighter-name left canva-text" id="demo-left-name">참가자 대기 중</span><span class="fighter-name right canva-text" id="demo-right-name">상대 대기 중</span><span id="demo-caption" class="tug-caption">밧줄 중앙에서 준비</span>
+       <span id="demo-moving" class="tug-moving" aria-hidden="true"><span class="tug-track"></span><span class="tug-flag"></span></span><span class="pixel-fighter left" aria-hidden="true"><canvas class="lpc-canvas" width="64" height="64"></canvas><span class="pixel-spark">✦</span><span class="pixel-sweat">▪</span><span class="pixel-body"><span class="pixel-head"></span><span class="pixel-eye"></span><span class="pixel-arm upper"></span><span class="pixel-arm lower"></span><span class="pixel-leg front"></span><span class="pixel-leg back"></span></span></span><span class="pixel-fighter right" aria-hidden="true"><canvas class="lpc-canvas" width="64" height="64"></canvas><span class="pixel-spark">✦</span><span class="pixel-sweat">▪</span><span class="pixel-body"><span class="pixel-head"></span><span class="pixel-eye"></span><span class="pixel-arm upper"></span><span class="pixel-arm lower"></span><span class="pixel-leg front"></span><span class="pixel-leg back"></span></span></span><span class="fighter-name left canva-text" id="demo-left-name">참가자 대기 중</span><span class="fighter-name right canva-text" id="demo-right-name">상대 대기 중</span><span id="demo-caption" class="tug-caption">밧줄 중앙에서 준비</span>
       </div>
       <div id="teacher-burning" class="burning-badge canva-tag" hidden>🔥 버닝! 점수 2배</div>
       <div id="teacher-rewards" class="teacher-rewards canva-list" aria-label="학생별 라운드 결과" hidden></div>
@@ -471,19 +470,14 @@
        <span class="field-label" style="margin-top:0">내 이름 &amp; 캐릭터 수정 (대기실 전용)</span>
        <div class="customizer-row">
         <div class="avatar-preview-box" aria-hidden="true">
-         <span id="lobby-avatar-preview" class="pixel-fighter" data-hat="band">
-          <span class="pixel-body"><span class="pixel-head"></span><span class="pixel-eye"></span><span class="pixel-arm upper"></span><span class="pixel-arm lower"></span><span class="pixel-leg front"></span><span class="pixel-leg back"></span></span>
-         </span>
+         <canvas id="lobby-avatar-preview" class="lpc-preview" width="64" height="64"></canvas>
         </div>
         <div class="customizer-controls">
          <div style="display:flex;gap:7px;margin-bottom:8px">
           <input id="lobby-name-input" class="field" maxlength="20" placeholder="새 이름 입력" style="padding:9px 12px;font-size:13px">
           <button id="lobby-save-btn" class="btn secondary" type="button" style="padding:9px 14px;font-size:13px;white-space:nowrap">적용</button>
          </div>
-         <div id="lobby-suit-swatches" class="swatch-group" style="margin:4px 0 6px"></div>
-         <div id="lobby-skin-swatches" class="swatch-group" style="margin:4px 0 6px"></div>
-         <div id="lobby-eye-swatches" class="swatch-group" style="margin:4px 0 6px"></div>
-         <div id="lobby-hat-buttons" class="swatch-group" style="margin:0"></div>
+         <div id="lobby-lpc-controls" class="lpc-controls"></div>
         </div>
        </div>
       </div>
@@ -508,7 +502,7 @@
        <div id="pull-declare-alert" class="declare-banner" role="alert" aria-live="assertive" hidden></div>
 
        <div id="tug-stage" class="tug-stage canva-panel" role="img" aria-label="양쪽 팀과 중앙 깃발이 달린 밧줄">
-        <span id="tug-moving" class="tug-moving" aria-hidden="true"><span class="tug-track"></span><span class="tug-flag"></span></span><span class="pixel-fighter left" aria-hidden="true"><span class="pixel-spark">✦</span><span class="pixel-sweat">▪</span><span class="pixel-body"><span class="pixel-head"></span><span class="pixel-eye"></span><span class="pixel-arm upper"></span><span class="pixel-arm lower"></span><span class="pixel-leg front"></span><span class="pixel-leg back"></span></span></span><span class="pixel-fighter right" aria-hidden="true"><span class="pixel-spark">✦</span><span class="pixel-sweat">▪</span><span class="pixel-body"><span class="pixel-head"></span><span class="pixel-eye"></span><span class="pixel-arm upper"></span><span class="pixel-arm lower"></span><span class="pixel-leg front"></span><span class="pixel-leg back"></span></span></span><span class="fighter-name left canva-text" id="student-left-name">내 이름 확인 중</span><span class="fighter-name right canva-text" id="student-right-name">상대 대기 중</span><span id="tug-caption" class="tug-caption">밧줄 중앙에서 준비</span>
+        <span id="tug-moving" class="tug-moving" aria-hidden="true"><span class="tug-track"></span><span class="tug-flag"></span></span><span class="pixel-fighter left" aria-hidden="true"><canvas class="lpc-canvas" width="64" height="64"></canvas><span class="pixel-spark">✦</span><span class="pixel-sweat">▪</span><span class="pixel-body"><span class="pixel-head"></span><span class="pixel-eye"></span><span class="pixel-arm upper"></span><span class="pixel-arm lower"></span><span class="pixel-leg front"></span><span class="pixel-leg back"></span></span></span><span class="pixel-fighter right" aria-hidden="true"><canvas class="lpc-canvas" width="64" height="64"></canvas><span class="pixel-spark">✦</span><span class="pixel-sweat">▪</span><span class="pixel-body"><span class="pixel-head"></span><span class="pixel-eye"></span><span class="pixel-arm upper"></span><span class="pixel-arm lower"></span><span class="pixel-leg front"></span><span class="pixel-leg back"></span></span></span><span class="fighter-name left canva-text" id="student-left-name">내 이름 확인 중</span><span class="fighter-name right canva-text" id="student-right-name">상대 대기 중</span><span id="tug-caption" class="tug-caption">밧줄 중앙에서 준비</span>
        </div>
        <div id="student-burning" class="burning-badge canva-tag" hidden>🔥 버닝! 점수 2배</div>
        <div id="student-reward" class="reward-feedback canva-banner" role="status" aria-live="polite" hidden>
@@ -681,8 +675,168 @@ service cloud.firestore {
   }
 
   // ==========================================
-  // Character Appearance Customization
+  // Character Appearance — Universal LPC Spritesheet Generator 에셋 사용
+  // 캐릭터는 LPC 스프라이트 레이어(몸/머리/눈/머리카락/옷/신발/모자)를 합성해서 그립니다.
+  // 저장되는 값은 작은 옵션 객체(appearance.lpc)뿐이라 Firebase/데모 동기화에 부담이 없습니다.
   // ==========================================
+  const LPC_BASES = [
+    'https://sanderfrenken.github.io/Universal-LPC-Spritesheet-Character-Generator/spritesheets/',
+    'https://raw.githubusercontent.com/sanderfrenken/Universal-LPC-Spritesheet-Character-Generator/master/spritesheets/'
+  ];
+  const LPC_GENERATOR_URL = 'https://sanderfrenken.github.io/Universal-LPC-Spritesheet-Character-Generator/';
+  const LPC_CREDITS_URL = 'https://github.com/sanderfrenken/Universal-LPC-Spritesheet-Character-Generator/blob/master/CREDITS.csv';
+  const LPC_CAT = {"skins":[["light","#f9d5ba"],["amber","#eab07a"],["olive","#c88a5a"],["taupe","#a87a58"],["bronze","#8a5a3a"],["brown","#6d4a33"],["black","#3f2a24"]],"eyes":[["blue","#3d8fe0"],["brown","#7a4a2a"],["gray","#8b8f99"],["green","#3fb35a"],["orange","#e07a2a"],["purple","#a855f7"],["red","#e03a3a"],["yellow","#e8c53a"]],"hair":{"plain":{"ko":"기본","m":"hair/plain/male/","f":"hair/plain/female/","z":120,"c":[["black","#1d1a24"],["blonde","#f0d070"],["redhead","#b5432a"],["ginger","#d9772e"],["gray","#9a9aa5"],["white","#f2f2f2"],["blue","#3a7bd6"],["pink","#f58fc0"],["purple","#8a4fd0"],["green","#3fb35a"]]},"bob":{"ko":"단발","m":"hair/bob/adult/","f":"hair/bob/adult/","z":120,"c":[["black","#1d1a24"],["blonde","#f0d070"],["redhead","#b5432a"],["ginger","#d9772e"],["gray","#9a9aa5"],["white","#f2f2f2"],["blue","#3a7bd6"],["pink","#f58fc0"],["purple","#8a4fd0"],["green","#3fb35a"]]},"long":{"ko":"긴머리","m":"hair/long/male/","f":"hair/long/female/","z":120,"c":[["black","#1d1a24"],["blonde","#f0d070"],["redhead","#b5432a"],["ginger","#d9772e"],["gray","#9a9aa5"],["white","#f2f2f2"],["blue","#3a7bd6"],["pink","#f58fc0"],["purple","#8a4fd0"],["green","#3fb35a"]]},"messy1":{"ko":"부스스","m":"hair/messy1/male/","f":"hair/messy1/female/","z":120,"c":[["black","#1d1a24"],["blonde","#f0d070"],["redhead","#b5432a"],["ginger","#d9772e"],["gray","#9a9aa5"],["white","#f2f2f2"],["blue","#3a7bd6"],["pink","#f58fc0"],["purple","#8a4fd0"],["green","#3fb35a"]]},"spiked":{"ko":"뾰족","m":"hair/spiked/male/","f":"hair/spiked/female/","z":120,"c":[["black","#1d1a24"],["blonde","#f0d070"],["redhead","#b5432a"],["ginger","#d9772e"],["gray","#9a9aa5"],["white","#f2f2f2"],["blue","#3a7bd6"],["pink","#f58fc0"],["purple","#8a4fd0"],["green","#3fb35a"]]},"ponytail":{"ko":"포니테일","m":"hair/ponytail/male/","f":"hair/ponytail/female/","z":120,"c":[["black","#1d1a24"],["blonde","#f0d070"],["redhead","#b5432a"],["ginger","#d9772e"],["gray","#9a9aa5"],["white","#f2f2f2"],["blue","#3a7bd6"],["pink","#f58fc0"],["purple","#8a4fd0"],["green","#3fb35a"]]},"buzzcut":{"ko":"삭발","m":"hair/buzzcut/adult/","f":"hair/buzzcut/adult/","z":120,"c":[["black","#1d1a24"],["blonde","#f0d070"],["redhead","#b5432a"],["ginger","#d9772e"],["gray","#9a9aa5"],["white","#f2f2f2"],["blue","#3a7bd6"],["pink","#f58fc0"],["purple","#8a4fd0"],["green","#3fb35a"]]},"pixie":{"ko":"픽시","m":"hair/pixie/male/","f":"hair/pixie/female/","z":120,"c":[["black","#1d1a24"],["blonde","#f0d070"],["redhead","#b5432a"],["ginger","#d9772e"],["gray","#9a9aa5"],["white","#f2f2f2"],["blue","#3a7bd6"],["pink","#f58fc0"],["purple","#8a4fd0"],["green","#3fb35a"]]},"curly_short":{"ko":"곱슬","m":"hair/curly_short/adult/","f":"hair/curly_short/adult/","z":120,"c":[["black","#1d1a24"],["blonde","#f0d070"],["redhead","#b5432a"],["ginger","#d9772e"],["gray","#9a9aa5"],["white","#f2f2f2"],["blue","#3a7bd6"],["pink","#f58fc0"],["purple","#8a4fd0"],["green","#3fb35a"]]},"bangs":{"ko":"앞머리","m":"hair/bangs/male/","f":"hair/bangs/female/","z":120,"c":[["black","#1d1a24"],["blonde","#f0d070"],["redhead","#b5432a"],["ginger","#d9772e"],["gray","#9a9aa5"],["white","#f2f2f2"],["blue","#3a7bd6"],["pink","#f58fc0"],["purple","#8a4fd0"],["green","#3fb35a"]]}},"tops":{"longsleeve":{"ko":"긴팔","m":"torso/clothes/longsleeve/longsleeve/male/","f":"torso/clothes/longsleeve/longsleeve/female/","z":35,"c":[["white","#f5f5f5"],["black","#2a2a32"],["red","#d9342b"],["orange","#f08a24"],["yellow","#f5d33f"],["green","#3fa34d"],["forest","#2f6a3a"],["teal","#1fa7a0"],["sky","#7cc7f2"],["blue","#3a62d6"],["navy","#26337a"],["purple","#8a3fc0"],["pink","#f58fc0"],["maroon","#7a1f33"],["gray","#8b8f99"],["brown","#7a4a2a"]]},"sleeveless":{"ko":"민소매","m":"torso/clothes/sleeveless/sleeveless/male/","f":"torso/clothes/sleeveless/sleeveless/female/","z":35,"c":[["white","#f5f5f5"],["black","#2a2a32"],["red","#d9342b"],["orange","#f08a24"],["yellow","#f5d33f"],["green","#3fa34d"],["forest","#2f6a3a"],["teal","#1fa7a0"],["sky","#7cc7f2"],["blue","#3a62d6"],["navy","#26337a"],["purple","#8a3fc0"],["pink","#f58fc0"],["maroon","#7a1f33"],["gray","#8b8f99"],["brown","#7a4a2a"]]}},"legs":{"pants":{"ko":"긴바지","m":"legs/pants/male/","f":"legs/pants/thin/","z":20,"c":[["white","#f5f5f5"],["black","#2a2a32"],["red","#d9342b"],["orange","#f08a24"],["yellow","#f5d33f"],["green","#3fa34d"],["forest","#2f6a3a"],["teal","#1fa7a0"],["sky","#7cc7f2"],["blue","#3a62d6"],["navy","#26337a"],["purple","#8a3fc0"],["pink","#f58fc0"],["maroon","#7a1f33"],["gray","#8b8f99"],["brown","#7a4a2a"]]},"shorts":{"ko":"반바지","m":"legs/shorts/shorts/male/","f":"legs/shorts/shorts/thin/","z":20,"c":[["white","#f5f5f5"],["black","#2a2a32"],["red","#d9342b"],["orange","#f08a24"],["yellow","#f5d33f"],["green","#3fa34d"],["forest","#2f6a3a"],["teal","#1fa7a0"],["sky","#7cc7f2"],["blue","#3a62d6"],["navy","#26337a"],["purple","#8a3fc0"],["pink","#f58fc0"],["maroon","#7a1f33"],["gray","#8b8f99"],["brown","#7a4a2a"]]},"skirt":{"ko":"치마","m":"legs/skirts/plain/male/","f":"legs/skirts/plain/female/","z":20,"c":[["white","#f5f5f5"],["black","#2a2a32"],["red","#d9342b"],["orange","#f08a24"],["yellow","#f5d33f"],["green","#3fa34d"],["forest","#2f6a3a"],["teal","#1fa7a0"],["sky","#7cc7f2"],["blue","#3a62d6"],["navy","#26337a"],["purple","#8a3fc0"],["pink","#f58fc0"],["maroon","#7a1f33"],["gray","#8b8f99"],["brown","#7a4a2a"]]}},"shoes":{"shoes":{"ko":"운동화","m":"feet/shoes/male/","f":"feet/shoes/female/","z":15,"c":[["black","#2a2a32"],["brown","#7a4a2a"],["white","#f5f5f5"],["red","#d9342b"],["blue","#3a62d6"],["leather","#9a6a3f"],["gray","#8b8f99"],["navy","#26337a"],["green","#3fa34d"],["yellow","#f5d33f"],["purple","#8a3fc0"],["pink","#f58fc0"]]},"boots":{"ko":"부츠","m":"feet/boots/male/","f":"feet/boots/female/","z":25,"c":[["black","#2a2a32"],["brown","#7a4a2a"],["white","#f5f5f5"],["red","#d9342b"],["blue","#3a62d6"],["leather","#9a6a3f"],["gray","#8b8f99"],["navy","#26337a"],["green","#3fa34d"],["yellow","#f5d33f"],["purple","#8a3fc0"],["pink","#f58fc0"]]}},"hats":{"crown":{"ko":"왕관","m":"hat/formal/crown/adult/","f":"hat/formal/crown/adult/","z":130,"c":[["crown_gold","#f2c230"],["crown_red","#d9342b"],["crown_blue","#3a62d6"],["crown_gray","#9aa0aa"]]},"tophat":{"ko":"실크햇","m":"hat/formal/tophat/adult/","f":"hat/formal/tophat/adult/","z":130,"c":[["black","#2a2a32"],["brown","#7a4a2a"],["red","#d9342b"],["blue","#3a62d6"],["green","#3fa34d"],["purple","#8a3fc0"],["white","#f5f5f5"],["yellow","#f5d33f"],["pink","#f58fc0"],["navy","#26337a"]]},"bowler":{"ko":"중절모","m":"hat/formal/bowler/adult/","f":"hat/formal/bowler/adult/","z":130,"c":[["black","#2a2a32"],["brown","#7a4a2a"],["red","#d9342b"],["blue","#3a62d6"],["green","#3fa34d"],["purple","#8a3fc0"],["white","#f5f5f5"],["yellow","#f5d33f"],["pink","#f58fc0"],["navy","#26337a"]]},"wizard":{"ko":"마법사","m":"hat/magic/wizard/base/adult/","f":"hat/magic/wizard/base/adult/","z":130,"c":[["red","#d9342b"],["blue","#3a62d6"],["purple","#8a3fc0"],["black","#2a2a32"],["brown","#7a4a2a"],["green","#3fa34d"],["yellow","#f5d33f"]]},"headband":{"ko":"머리띠","m":"hat/headband/thick/adult/","f":"hat/headband/thick/adult/","z":125,"c":[["black","#2a2a32"],["brown","#7a4a2a"],["red","#d9342b"],["blue","#3a62d6"],["green","#3fa34d"],["purple","#8a3fc0"],["white","#f5f5f5"],["yellow","#f5d33f"],["pink","#f58fc0"],["navy","#26337a"]]},"santa":{"ko":"산타","m":"hat/holiday/christmas/adult/","f":"hat/holiday/christmas/adult/","z":130,"c":[["red","#d9342b"],["green","#3fa34d"],["blue","#3a62d6"],["white","#f5f5f5"]]}}};
+  const LPC_KO = {
+    white:'흰색', black:'검정', red:'빨강', orange:'주황', yellow:'노랑', green:'초록', forest:'숲색', teal:'청록',
+    sky:'하늘', blue:'파랑', navy:'남색', purple:'보라', pink:'분홍', maroon:'자주', gray:'회색', brown:'갈색',
+    leather:'가죽', blonde:'금발', redhead:'적갈색', ginger:'주황빛', crown_gold:'금색', crown_red:'빨강',
+    crown_blue:'파랑', crown_gray:'은색', light:'밝은 피부', amber:'호박색', olive:'올리브', taupe:'토프',
+    bronze:'구릿빛', hazel:'헤이즐'
+  };
+  const lpcKo = n => LPC_KO[n] || n;
+  const lpcHas = (o, k) => typeof k === 'string' && Object.prototype.hasOwnProperty.call(o, k);
+  const lpcPick = (list, v, d) => list.some(x => x[0] === v) ? v : d;
+  const LPC_KEYS = ['sex','skin','eyes','hair','hairc','top','topc','legs','legsc','shoes','shoesc','hat','hatc'];
+
+  // 이전 버전(색상 조합) 데이터나 잘못된 값이 들어와도 안전하게 카탈로그 안의 값으로만 고정
+  function lpcNormalize(c) {
+    c = c && typeof c === 'object' ? c : {};
+    const o = {};
+    o.sex = c.sex === 'f' ? 'f' : 'm';
+    o.skin = lpcPick(LPC_CAT.skins, c.skin, 'light');
+    o.eyes = lpcPick(LPC_CAT.eyes, c.eyes, 'brown');
+    o.hair = c.hair === 'none' || lpcHas(LPC_CAT.hair, c.hair) ? c.hair : 'plain';
+    o.hairc = lpcPick(LPC_CAT.hair[o.hair === 'none' ? 'plain' : o.hair].c, c.hairc, 'black');
+    o.top = lpcHas(LPC_CAT.tops, c.top) ? c.top : 'longsleeve';
+    o.topc = lpcPick(LPC_CAT.tops[o.top].c, c.topc, 'blue');
+    o.legs = lpcHas(LPC_CAT.legs, c.legs) ? c.legs : 'pants';
+    o.legsc = lpcPick(LPC_CAT.legs[o.legs].c, c.legsc, 'navy');
+    o.shoes = lpcHas(LPC_CAT.shoes, c.shoes) ? c.shoes : 'shoes';
+    o.shoesc = lpcPick(LPC_CAT.shoes[o.shoes].c, c.shoesc, 'brown');
+    o.hat = c.hat === 'none' || lpcHas(LPC_CAT.hats, c.hat) ? c.hat : 'none';
+    o.hatc = o.hat === 'none' ? '' : lpcPick(LPC_CAT.hats[o.hat].c, c.hatc, LPC_CAT.hats[o.hat].c[0][0]);
+    return o;
+  }
+  const lpcKey = o => LPC_KEYS.map(k => o[k]).join('|');
+
+  const LPC_LEGACY_TOP = { '#8ce4ef':'sky', '#ffa1d8':'pink', '#ffe074':'yellow', '#a8f58c':'green', '#cfa6ff':'purple', '#ff968a':'red' };
+  const LPC_LEGACY_SKIN = { '#ffd39e':'light', '#ffcaa8':'light', '#d99b66':'bronze', '#8d5524':'brown' };
+  const LPC_LEGACY_EYE = { '#25203a':'brown', '#1d7dfa':'blue', '#18b86a':'green', '#ef233c':'red', '#f59e0b':'yellow', '#a855f7':'purple' };
+  function lpcFromLegacy(a) {
+    a = a || {};
+    return lpcNormalize({
+      sex:'m', skin:LPC_LEGACY_SKIN[a.skin] || 'light', eyes:LPC_LEGACY_EYE[a.eye] || 'brown',
+      hair:'plain', hairc:'black', top:'longsleeve', topc:LPC_LEGACY_TOP[a.suit] || 'sky',
+      legs:'pants', legsc:'navy', shoes:'shoes', shoesc:'brown',
+      hat:a.hat === 'crown' ? 'crown' : 'none', hatc:'crown_gold'
+    });
+  }
+  const lpcCfg = app => app && app.lpc ? lpcNormalize(app.lpc) : lpcFromLegacy(app);
+
+  function lpcRandom() {
+    const r = arr => arr[Math.floor(Math.random() * arr.length)];
+    const hair = r(Object.keys(LPC_CAT.hair));
+    const top = r(Object.keys(LPC_CAT.tops)), legs = r(Object.keys(LPC_CAT.legs)), shoes = r(Object.keys(LPC_CAT.shoes));
+    const hat = Math.random() < .3 ? r(Object.keys(LPC_CAT.hats)) : 'none';
+    return lpcNormalize({
+      sex: Math.random() < .5 ? 'm' : 'f',
+      skin: r(LPC_CAT.skins)[0], eyes: r(LPC_CAT.eyes)[0],
+      hair, hairc: r(LPC_CAT.hair[hair].c)[0],
+      top, topc: r(LPC_CAT.tops[top].c)[0],
+      legs, legsc: r(LPC_CAT.legs[legs].c)[0],
+      shoes, shoesc: r(LPC_CAT.shoes[shoes].c)[0],
+      hat, hatc: hat === 'none' ? '' : r(LPC_CAT.hats[hat].c)[0]
+    });
+  }
+
+  function lpcShade(hex, f) {
+    const n = parseInt(String(hex).slice(1), 16);
+    if (!/^#[0-9a-f]{6}$/i.test(hex)) return '#227a9c';
+    const c = s => Math.max(0, Math.min(255, Math.round(((n >> s) & 255) * f)));
+    return '#' + [16, 8, 0].map(s => c(s).toString(16).padStart(2, '0')).join('');
+  }
+  // 기존 코드(채팅 색, 참가자 점, 저장 데이터)가 쓰는 appearance 형태를 유지하면서 lpc 옵션을 함께 담는다.
+  function lpcToAppearance(cfg) {
+    const o = lpcNormalize(cfg);
+    const top = (LPC_CAT.tops[o.top].c.find(x => x[0] === o.topc) || [0, '#8ce4ef'])[1];
+    const skin = (LPC_CAT.skins.find(x => x[0] === o.skin) || [0, '#ffd39e'])[1];
+    return { suit: top, dark: lpcShade(top, .55), skin, eye: '#25203a', hat: 'band', lpc: o };
+  }
+
+  // ---- 스프라이트 로딩/합성 ----
+  const LPC_ROW_EAST = 11;   // 걷기(walk) 애니메이션: 위/왼/아래/오른쪽 = 8/9/10/11행, 오른쪽을 보는 줄 사용
+  const LPC_FRAMES = 9;
+  const lpcImgs = new Map(), lpcStrips = new Map();
+  function lpcLoad(path) {
+    let e = lpcImgs.get(path);
+    if (e) return e;
+    e = { img: new Image(), state: 0, cbs: [] };
+    lpcImgs.set(path, e);
+    let bi = 0;
+    const fire = () => e.cbs.splice(0).forEach(f => f());
+    e.img.onload = () => { e.state = 1; fire(); };
+    e.img.onerror = () => { if (++bi < LPC_BASES.length) e.img.src = LPC_BASES[bi] + path; else { e.state = 2; fire(); } };
+    e.img.src = LPC_BASES[0] + path;
+    return e;
+  }
+  function lpcLayers(o) {
+    const sx = o.sex, sw = sx === 'f' ? 'female' : 'male', L = [];
+    L.push({ z: 10, p: 'body/bodies/' + sw + '/' + o.skin + '.png', req: true });
+    L.push({ z: 100, p: 'head/heads/human/' + sw + '/' + o.skin + '.png', req: true });
+    L.push({ z: 105, p: 'eyes/human/adult/' + o.eyes + '.png' });
+    const add = (it, col) => L.push({ z: it.z, p: it[sx] + col + '.png' });
+    if (o.hair !== 'none') add(LPC_CAT.hair[o.hair], o.hairc);
+    add(LPC_CAT.tops[o.top], o.topc);
+    add(LPC_CAT.legs[o.legs], o.legsc);
+    add(LPC_CAT.shoes[o.shoes], o.shoesc);
+    if (o.hat !== 'none') add(LPC_CAT.hats[o.hat], o.hatc);
+    return L.sort((a, b) => a.z - b.z);
+  }
+  // 한 캐릭터의 걷기 9프레임을 한 줄짜리 캔버스에 미리 합성해 두고, 화면에서는 프레임만 잘라서 그린다.
+  function lpcStrip(o) {
+    const key = lpcKey(o);
+    let s = lpcStrips.get(key);
+    if (s) return s;
+    s = { key, ready: false, failed: false, waiters: [], canvas: document.createElement('canvas') };
+    s.canvas.width = 64 * LPC_FRAMES; s.canvas.height = 64;
+    lpcStrips.set(key, s);
+    const layers = lpcLayers(o);
+    const check = () => {
+      if (s.ready || s.failed) return;
+      const es = layers.map(l => lpcLoad(l.p));
+      if (es.some(e => e.state === 0)) return;
+      if (layers.some((l, i) => l.req && es[i].state !== 1)) { s.failed = true; }
+      else {
+        const ctx = s.canvas.getContext('2d');
+        es.forEach(e => { if (e.state === 1) ctx.drawImage(e.img, 0, LPC_ROW_EAST * 64, 64 * LPC_FRAMES, 64, 0, 0, 64 * LPC_FRAMES, 64); });
+        s.ready = true;
+      }
+      s.waiters.splice(0).forEach(f => f());
+    };
+    layers.forEach(l => { const e = lpcLoad(l.p); if (e.state === 0) e.cbs.push(check); });
+    check();
+    return s;
+  }
+  // canvas 에 appearance 의 frame 번째 모습을 그린다. 아직 로딩 중이거나 실패하면 false (기존 픽셀 캐릭터가 대신 보임)
+  function lpcPaint(cv, app, frame) {
+    const o = lpcCfg(app), s = lpcStrip(o);
+    cv._lpcApp = app; cv._lpcFrame = frame;
+    if (s.failed) return false;
+    if (!s.ready) {
+      if (cv._lpcW !== s) { cv._lpcW = s; s.waiters.push(() => { if (cv._lpcW === s) { cv._lpcW = null; cv._lpcK = ''; lpcPaint(cv, cv._lpcApp, cv._lpcFrame); } }); }
+      return false;
+    }
+    const k = s.key + ':' + frame;
+    if (cv._lpcK !== k) {
+      const ctx = cv.getContext('2d');
+      ctx.clearRect(0, 0, 64, 64);
+      ctx.drawImage(s.canvas, (frame % LPC_FRAMES) * 64, 0, 64, 64, 0, 0, 64, 64);
+      cv._lpcK = k;
+    }
+    return true;
+  }
+
+  // 데모 참가자 추가용 색상표(기존 호환)
   const SUIT_PALETTES = [
     { id: 'mint', label: '민트', suit: '#8ce4ef', dark: '#227a9c' },
     { id: 'pink', label: '핑크', suit: '#ffa1d8', dark: '#ae3485' },
@@ -691,101 +845,81 @@ service cloud.firestore {
     { id: 'violet', label: '바이올렛', suit: '#cfa6ff', dark: '#5e2ca5' },
     { id: 'coral', label: '코랄', suit: '#ff968a', dark: '#a63329' }
   ];
-  const SKIN_TONES = [
-    { id: 'warm', label: '밝은 톤', skin: '#ffd39e' },
-    { id: 'peach', label: '피치 톤', skin: '#ffcaa8' },
-    { id: 'tan', label: '태닝 톤', skin: '#d99b66' },
-    { id: 'deep', label: '딥 톤', skin: '#8d5524' }
-  ];
-  const EYE_COLORS = [
-    { id: 'obsidian', label: '블랙', eye: '#25203a' },
-    { id: 'sapphire', label: '사파이어', eye: '#1d7dfa' },
-    { id: 'emerald', label: '에메랄드', eye: '#18b86a' },
-    { id: 'ruby', label: '루비', eye: '#ef233c' },
-    { id: 'amber', label: '골드', eye: '#f59e0b' },
-    { id: 'amethyst', label: '퍼플', eye: '#a855f7' }
-  ];
-  const HAT_STYLES = [
-    { id: 'band', label: '머리띠' },
-    { id: 'crown', label: '왕관' },
-    { id: 'ears', label: '고양이귀' },
-    { id: 'visor', label: '고글' }
-  ];
 
   let myAppearance = (() => {
     try {
-      const saved = JSON.parse(localStorage.getItem('tug-avatar-v1') || 'null');
-      if (saved && saved.suit && saved.dark && saved.skin) {
-        return { eye: '#25203a', hat: 'band', ...saved };
-      }
+      const saved = JSON.parse(localStorage.getItem('tug-avatar-v2') || 'null');
+      if (saved && saved.lpc) return lpcToAppearance(saved.lpc);
     } catch (e) {}
-    return { suit: '#8ce4ef', dark: '#227a9c', skin: '#ffd39e', eye: '#25203a', hat: 'band' };
+    try {
+      const old = JSON.parse(localStorage.getItem('tug-avatar-v1') || 'null');
+      if (old && old.suit) return lpcToAppearance(lpcFromLegacy(old));
+    } catch (e) {}
+    return lpcToAppearance(lpcRandom());
   })();
 
   function saveAppearance() {
-    try { localStorage.setItem('tug-avatar-v1', JSON.stringify(myAppearance)); } catch (e) {}
+    try { localStorage.setItem('tug-avatar-v2', JSON.stringify(myAppearance)); } catch (e) {}
   }
+  saveAppearance();
 
-  function applyFighterStyle(el, app, fallbackSuit = '#8ce4ef', fallbackDark = '#227a9c', fallbackSkin = '#ffd39e') {
+  // 줄다리기 무대/시상대의 .pixel-fighter 에 적용: LPC 캔버스가 준비되면 기존 픽셀 몸통을 숨긴다.
+  function applyFighterStyle(el, app, fallbackSuit = '#8ce4ef', fallbackDark = '#227a9c', fallbackSkin = '#ffd39e', frame = 0) {
     if (!el) return;
     el.style.setProperty('--suit', app?.suit || fallbackSuit);
     el.style.setProperty('--dark', app?.dark || fallbackDark);
     el.style.setProperty('--skin', app?.skin || fallbackSkin);
     el.style.setProperty('--eye', app?.eye || '#25203a');
     el.dataset.hat = app?.hat || 'band';
+    const cv = el.querySelector('.lpc-canvas');
+    if (cv) el.classList.toggle('lpc-on', lpcPaint(cv, app, frame));
+  }
+
+  // ---- 꾸미기 UI ----
+  function lpcControlsHTML(o) {
+    const btn = (k, v, label, on) => `<button type="button" class="hat-btn ${on ? 'active' : ''}" data-k="${k}" data-v="${v}">${label}</button>`;
+    const sw = (k, v, hex, label, on) => `<button type="button" class="swatch ${on ? 'active' : ''}" style="background:${hex}" title="${label}" aria-label="${label}" data-k="${k}" data-v="${v}"></button>`;
+    const row = (title, ...parts) => `<div class="lpc-row"><small>${title}</small>${parts.filter(Boolean).map(p => `<div class="swatch-group">${p}</div>`).join('')}</div>`;
+    const styleBtns = (k, map, cur, withNone) =>
+      (withNone ? btn(k, 'none', '없음', cur === 'none') : '') +
+      Object.keys(map).map(id => btn(k, id, map[id].ko, cur === id)).join('');
+    const colorSw = (k, list, cur, prefix) => list.map(([n, hex]) => sw(k, n, hex, prefix + lpcKo(n), cur === n)).join('');
+    return [
+      row('체형', btn('sex', 'm', '남자', o.sex === 'm') + btn('sex', 'f', '여자', o.sex === 'f')),
+      row('피부', colorSw('skin', LPC_CAT.skins, o.skin, '피부 ')),
+      row('눈 색', colorSw('eyes', LPC_CAT.eyes, o.eyes, '눈 ')),
+      row('머리', styleBtns('hair', LPC_CAT.hair, o.hair, true),
+        o.hair === 'none' ? '' : colorSw('hairc', LPC_CAT.hair[o.hair].c, o.hairc, '머리색 ')),
+      row('상의', styleBtns('top', LPC_CAT.tops, o.top), colorSw('topc', LPC_CAT.tops[o.top].c, o.topc, '상의 ')),
+      row('하의', styleBtns('legs', LPC_CAT.legs, o.legs), colorSw('legsc', LPC_CAT.legs[o.legs].c, o.legsc, '하의 ')),
+      row('신발', styleBtns('shoes', LPC_CAT.shoes, o.shoes), colorSw('shoesc', LPC_CAT.shoes[o.shoes].c, o.shoesc, '신발 ')),
+      row('모자', styleBtns('hat', LPC_CAT.hats, o.hat, true),
+        o.hat === 'none' ? '' : colorSw('hatc', LPC_CAT.hats[o.hat].c, o.hatc, '모자 ')),
+      `<div class="swatch-group" style="margin-top:8px">${btn('', '', '🎲 랜덤', false).replace('data-k="" data-v=""', 'data-act="random"')}</div>`,
+      `<small class="lpc-credit">캐릭터 이미지: <a href="${LPC_GENERATOR_URL}" target="_blank" rel="noopener noreferrer">Universal LPC Spritesheet Generator</a> · <a href="${LPC_CREDITS_URL}" target="_blank" rel="noopener noreferrer">제작자 목록(Credits)</a> · CC-BY-SA 3.0 / GPL 3.0</small>`
+    ].join('');
   }
 
   function buildCustomizerUI(prefix, onChange) {
-    const suitBox = $(prefix + '-suit-swatches');
-    const skinBox = $(prefix + '-skin-swatches');
-    const eyeBox = $(prefix + '-eye-swatches');
-    const hatBox = $(prefix + '-hat-buttons');
+    const box = $(prefix + '-lpc-controls');
     const preview = $(prefix + '-avatar-preview');
-    if (!suitBox || !skinBox || !hatBox) return;
+    if (!box || !preview) return;
 
     function syncUI() {
-      suitBox.innerHTML = SUIT_PALETTES.map(p =>
-        `<button type="button" class="swatch ${myAppearance.suit === p.suit ? 'active' : ''}" style="background:${p.suit}" title="${p.label}" aria-label="운동복 ${p.label}" data-suit="${p.suit}" data-dark="${p.dark}"></button>`
-      ).join('');
-      skinBox.innerHTML = SKIN_TONES.map(s =>
-        `<button type="button" class="swatch ${myAppearance.skin === s.skin ? 'active' : ''}" style="background:${s.skin}" title="${s.label}" aria-label="피부 ${s.label}" data-skin="${s.skin}"></button>`
-      ).join('');
-      if (eyeBox) {
-        eyeBox.innerHTML = EYE_COLORS.map(ec =>
-          `<button type="button" class="swatch ${(myAppearance.eye || '#25203a') === ec.eye ? 'active' : ''}" style="background:${ec.eye}" title="눈동자 ${ec.label}" aria-label="눈동자 ${ec.label}" data-eye="${ec.eye}"></button>`
-        ).join('');
-      }
-      hatBox.innerHTML = HAT_STYLES.map(h =>
-        `<button type="button" class="hat-btn ${myAppearance.hat === h.id ? 'active' : ''}" data-hat="${h.id}">${h.label}</button>`
-      ).join('');
-      applyFighterStyle(preview, myAppearance);
+      box.innerHTML = lpcControlsHTML(myAppearance.lpc);
+      lpcPaint(preview, myAppearance, 0);
     }
 
-    suitBox.onclick = e => {
-      const btn = e.target.closest('[data-suit]');
-      if (!btn) return;
-      myAppearance.suit = btn.dataset.suit;
-      myAppearance.dark = btn.dataset.dark;
-      saveAppearance(); syncUI(); onChange?.();
-    };
-    skinBox.onclick = e => {
-      const btn = e.target.closest('[data-skin]');
-      if (!btn) return;
-      myAppearance.skin = btn.dataset.skin;
-      saveAppearance(); syncUI(); onChange?.();
-    };
-    if (eyeBox) {
-      eyeBox.onclick = e => {
-        const btn = e.target.closest('[data-eye]');
-        if (!btn) return;
-        myAppearance.eye = btn.dataset.eye;
-        saveAppearance(); syncUI(); onChange?.();
-      };
-    }
-    hatBox.onclick = e => {
-      const btn = e.target.closest('[data-hat]');
-      if (!btn) return;
-      myAppearance.hat = btn.dataset.hat;
+    box.onclick = e => {
+      const b = e.target.closest('button');
+      if (!b || !box.contains(b)) return;
+      if (b.dataset.act === 'random') {
+        myAppearance = lpcToAppearance(lpcRandom());
+      } else if (b.dataset.k) {
+        const c = { ...myAppearance.lpc };
+        c[b.dataset.k] = b.dataset.v;
+        myAppearance = lpcToAppearance(c);
+      } else return;
       saveAppearance(); syncUI(); onChange?.();
     };
     syncUI();
@@ -957,13 +1091,10 @@ service cloud.firestore {
     const medals=['🥇 1위','🥈 2위','🥉 3위','🏅 4위','🎖️ 5위'];
     $('awards-podium').innerHTML=top5.map((p,i)=>{
       const app=p.appearance||{suit:'#8ce4ef',dark:'#227a9c',skin:'#ffd39e',eye:'#25203a',hat:'band'};
-      const styleStr=`--suit:${escapeHtml(app.suit||'#8ce4ef')};--dark:${escapeHtml(app.dark||'#227a9c')};--skin:${escapeHtml(app.skin||'#ffd39e')};--eye:${escapeHtml(app.eye||'#25203a')}`;
       return `<div class="podium-item rank-${i+1}">
         <div class="podium-medal">${medals[i]}</div>
         <div class="podium-avatar" aria-hidden="true">
-          <span class="pixel-fighter" data-hat="${escapeHtml(app.hat||'band')}" style="${styleStr}">
-            <span class="pixel-body"><span class="pixel-head"></span><span class="pixel-eye"></span><span class="pixel-arm upper"></span><span class="pixel-arm lower"></span><span class="pixel-leg front"></span><span class="pixel-leg back"></span></span>
-          </span>
+          <canvas class="lpc-podium-canvas" width="64" height="64" data-i="${i}"></canvas>
         </div>
         <div class="podium-info">
           <strong>${escapeHtml(p.name)}${state.role==='student'&&p.id===state.me?' (나)':''}</strong>
@@ -972,6 +1103,7 @@ service cloud.firestore {
         <div class="podium-score">${fmt(p.score)}점</div>
       </div>`;
     }).join('');
+    $('awards-podium').querySelectorAll('canvas[data-i]').forEach(cv=>lpcPaint(cv,top5[+cv.dataset.i]?.appearance,0));
     box.hidden=false;
   }
   const player=id=>state.players.find(p=>p.id===id);
@@ -1326,7 +1458,7 @@ service cloud.firestore {
       const fighters=stage.querySelectorAll('.pixel-fighter');
       fighters.forEach((fighter,i)=>{
         const pObj=i?b:a;
-        applyFighterStyle(fighter,pObj?.appearance,i?'#ffa1d8':'#8ce4ef',i?'#ae3485':'#227a9c','#ffd39e');
+        {const _pull=(i?y:x)==='rush'&&(active||finished);applyFighterStyle(fighter,pObj?.appearance,i?'#ffa1d8':'#8ce4ef',i?'#ae3485':'#227a9c','#ffd39e',_pull&&active&&!reduced?1+Math.floor(elapsed/95)%8:0)}
         const choice=i?y:x,side=i?1:-1,pulling=choice==='rush'&&(active||finished),slack=choice==='dodge'&&(active||finished);
         const lean=pulling?side*(finished?12*progress:active?8+Math.sin(elapsed/150)*6:0):slack?-side*(finished?8*progress:active?5:0):0;
         const shift=finished?direction*progress*15:active&&complete?direction*5:0;
@@ -1594,7 +1726,7 @@ service cloud.firestore {
   $('demo-button').onclick=()=>createDemoRoom();
   $('demo-join-shortcut').onclick=()=>{try{$('pin-input').value='DEMO01';$('entry-view').scrollIntoView({behavior:'smooth'});notice('데모 PIN DEMO01을 입력했습니다. 이름을 입력해 주세요.');$('name-input').focus({preventScroll:true})}catch(e){notice('데모 참가 화면을 열지 못했습니다. '+e.message)}};
   $('join-form').addEventListener('submit',e=>{if($('pin-input').value.trim().toUpperCase()==='DEMO01'){e.stopImmediatePropagation();demoJoinRoom(e)}},true);
-  $('demo-add').onclick=()=>{let name=$('demo-name').value.trim();if(!name||containsProfanity(name)){$('demo-message').textContent='사용할 수 없는 이름입니다.';return}const pal=SUIT_PALETTES[state.players.length%SUIT_PALETTES.length];$('demo-message').textContent=demoWrite('add',r=>{if(r.phase!=='setup'||r.participants.some(p=>p.name.toLocaleLowerCase()===name.toLocaleLowerCase()))return false;r.participants.push({id:'demo-'+crypto.randomUUID(),name,appearance:{suit:pal.suit,dark:pal.dark,skin:'#ffd39e',hat:'band'},score:0,byes:0,lastBye:0})})?name+' 참가자가 추가되었습니다.':'참가자를 추가할 수 없습니다.';$('demo-name').value=''};
+  $('demo-add').onclick=()=>{let name=$('demo-name').value.trim();if(!name||containsProfanity(name)){$('demo-message').textContent='사용할 수 없는 이름입니다.';return}const pal=SUIT_PALETTES[state.players.length%SUIT_PALETTES.length];$('demo-message').textContent=demoWrite('add',r=>{if(r.phase!=='setup'||r.participants.some(p=>p.name.toLocaleLowerCase()===name.toLocaleLowerCase()))return false;r.participants.push({id:'demo-'+crypto.randomUUID(),name,appearance:lpcToAppearance(lpcRandom()),score:0,byes:0,lastBye:0})})?name+' 참가자가 추가되었습니다.':'참가자를 추가할 수 없습니다.';$('demo-name').value=''};
   $('demo-name').onkeydown=e=>{if(e.key==='Enter')$('demo-add').click()};
   $('demo-choices').onclick=e=>{const b=e.target.closest('button[data-demo-id]');if(b)demoWrite('choice',r=>{if(r.phase!=='playing'||r.paused||r.choices[b.dataset.demoId]||!r.participants.some(p=>p.id===b.dataset.demoId))return false;r.choices[b.dataset.demoId]=b.dataset.choice})};
   $('demo-reveal').onclick=demoFinish;
