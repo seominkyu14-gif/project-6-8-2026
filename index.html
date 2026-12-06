@@ -329,6 +329,8 @@
     .podium-info strong{display:block;font-size:16px;overflow-wrap:anywhere}
     .podium-info small{display:block;color:#d9c9f0;font-size:12px;margin-top:2px}
     .podium-score{font-family:"DM Sans","Noto Sans KR",sans-serif;font-weight:900;font-size:18px;color:#ffe074;white-space:nowrap}
+      /* 캐릭터 가로폭 슬림 */
+    .lpc-canvas,.lpc-preview,.lpc-podium-canvas{transform:scaleX(.82)}
   </style>
  </head>
  <body class="entry-mode">
@@ -702,7 +704,7 @@ service cloud.firestore {
   function lpcNormalize(c) {
     c = c && typeof c === 'object' ? c : {};
     const o = {};
-    o.sex = c.sex === 'f' ? 'f' : 'm';
+    o.sex = 'm';
     o.skin = lpcPick(LPC_CAT.skins, c.skin, 'light');
     o.eyes = lpcPick(LPC_CAT.eyes, c.eyes, 'brown');
     o.hair = c.hair === 'none' || lpcHas(LPC_CAT.hair, c.hair) ? c.hair : 'plain';
@@ -739,7 +741,7 @@ service cloud.firestore {
     const top = r(Object.keys(LPC_CAT.tops)), legs = r(Object.keys(LPC_CAT.legs)), shoes = r(Object.keys(LPC_CAT.shoes));
     const hat = Math.random() < .3 ? r(Object.keys(LPC_CAT.hats)) : 'none';
     return lpcNormalize({
-      sex: Math.random() < .5 ? 'm' : 'f',
+      sex: 'm',
       skin: r(LPC_CAT.skins)[0], eyes: r(LPC_CAT.eyes)[0],
       hair, hairc: r(LPC_CAT.hair[hair].c)[0],
       top, topc: r(LPC_CAT.tops[top].c)[0],
@@ -885,7 +887,6 @@ service cloud.firestore {
       Object.keys(map).map(id => btn(k, id, map[id].ko, cur === id)).join('');
     const colorSw = (k, list, cur, prefix) => list.map(([n, hex]) => sw(k, n, hex, prefix + lpcKo(n), cur === n)).join('');
     return [
-      row('체형', btn('sex', 'm', '남자', o.sex === 'm') + btn('sex', 'f', '여자', o.sex === 'f')),
       row('피부', colorSw('skin', LPC_CAT.skins, o.skin, '피부 ')),
       row('눈 색', colorSw('eyes', LPC_CAT.eyes, o.eyes, '눈 ')),
       row('머리', styleBtns('hair', LPC_CAT.hair, o.hair, true),
