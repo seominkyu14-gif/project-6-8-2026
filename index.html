@@ -1590,11 +1590,7 @@ service cloud.firestore {
   lucide.createIcons();
 </script>
   <script>
- const firebaseConfig={apiKey:'AIzaSyCxGOyJun3dBC8xDcJ70zrRywRAcrOzMGQ',authDomain:'pr-cca3b.firebaseapp.com',projectId:'pr-cca3b',storageBucket:'pr-cca3b.firebasestorage.app',messagingSenderId:'355123021118',appId:'1:355123021118:web:5696c3a574a323d917186f',measurementId:'G-4T9GGKPNXE'};
- const demoJoin=$('join-form').onsubmit,demoRush=$('rush-button').onclick,demoDodge=$('dodge-button').onclick,demoDeclare=$('declare-pull-button').onclick,demoStart=$('start-button').onclick,demoNext=$('next-button').onclick,demoPause=$('pause-button').onclick,demoEnd=$('reset-button').onclick;
- const REQUIRED_KEYS=['apiKey','authDomain','projectId','storageBucket','messagingSenderId','appId'];
- const firebaseConfigured=REQUIRED_KEYS.every(k=>typeof firebaseConfig[k]==='string'&&firebaseConfig[k].trim()&&!firebaseConfig[k].startsWith('YOUR_'));
- let firebaseStatus='connecting';
+ const firebaseConfig={apiKey:`AIzaSyB1iN4pocQhxeBJnr0012wfbojCFVddyCc`,authDomain:`gametheory-2026.firebaseapp.com`,projectId:`gametheory-2026`,storageBucket:`gametheory-2026.firebasestorage.app`,messagingSenderId:`165083252752`,appId:`1:165083252752:web:b29949f5653777bf522295`};
  const diagnosticSteps=['SDK 로드','앱 초기화','익명 인증','Firestore listener','방 문서 읽기/쓰기'];
  const diagnostic=Object.fromEntries(diagnosticSteps.map(step=>[step,'대기']));
  function connectionLabel(text){firebaseStatus=text==='Firebase 인증됨'?'authenticated':text==='데모 모드'?'demo':text==='Firebase 연결 중…'?'connecting':text.startsWith('앱 초기화 오류')?'app-error':'failed';for(const id of ['connection-pill','connection-notice','guide-status','guide-connection'])$(id).textContent=soloDemo?'데모 모드':text.startsWith('Firebase 익명 인증 실패')?'Firebase 인증 실패':text.startsWith('앱 초기화 오류')?'앱 초기화 오류':text;}
